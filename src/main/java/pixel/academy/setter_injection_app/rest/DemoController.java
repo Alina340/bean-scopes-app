@@ -12,13 +12,23 @@ import pixel.academy.setter_injection_app.common.Chef;
 public class DemoController {
 
     private Chef myChef;
+   // private Chef secondChef;
 
     //constructor
     @Autowired
-    public DemoController(@Qualifier("frenchChef") Chef theChef) {
-        System.out.println("In constructor: " + getClass().getSimpleName());
+    public DemoController(
+            @Qualifier("mexicanChef") Chef theChef)
+          //  @Qualifier("frenchChef") Chef theSecondChef
+    { System.out.println("In constructor: " + getClass().getSimpleName());
         myChef = theChef;
+      //  secondChef = theSecondChef;
     }
+
+//    @GetMapping("/check")
+//    public String check() {
+//        return "Comparing beans: myChef == secondChef, " + (myChef == secondChef);
+//    }
+
 
     @GetMapping("/dailyrecipe")
     public String getDailyRecipe() {
